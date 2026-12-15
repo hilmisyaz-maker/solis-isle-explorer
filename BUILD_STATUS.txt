@@ -1,0 +1,23 @@
+Solis Isle packaging review — 2026-12-14
+
+Confirmed from the source archive:
+- React + Three.js + Vite application; main entry is src/main.tsx -> src/App.tsx.
+- Game engine renders WebGL and streams terrain using module Web Workers.
+- Capacitor 7 dependencies and app ID com.solisisle.explorer are present in package.json and capacitor.config.ts.
+- No generated android/ Gradle project is included; the cloud workflow creates it with `npx cap add android`.
+- package-lock.json is absent. The GitHub workflow therefore does not request npm dependency caching and uses `npm install`.
+- The archive has no verified prebuilt APK.
+
+Packaging additions in this archive:
+- GitHub Actions debug APK workflow, with Node 22, Java 17, Android SDK setup, Capacitor sync, Gradle build, APK existence check, and artifact upload.
+- Codemagic alternative workflow.
+- Optional GitHub Pages PWA deployment workflow, manifest, icons, and service worker for a hosted-site/TWA route.
+- Relative Vite base path to support subpath hosting and local Capacitor assets.
+
+Not verified:
+- npm dependency installation and production Vite build.
+- Capacitor Android project generation.
+- Gradle APK compilation.
+- Runtime WebGL 2, touch controls, device memory use, and gameplay on a real Android phone.
+
+The build container could not reach the npm registry (previous EAI_AGAIN/DNS failure), and it has no Android SDK. This archive is a reviewed build setup, not a compiled or tested APK.

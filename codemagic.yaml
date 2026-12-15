@@ -1,0 +1,27 @@
+workflows:
+  solis-isle-android-debug:
+    name: Solis Isle Android debug APK
+    instance_type: linux_x2
+    max_build_duration: 90
+    environment:
+      node: 22
+      java: 21
+    scripts:
+      - name: Install JavaScript dependencies
+        script: npm install --no-audit --no-fund
+      - name: Build the 3D game
+        script: npm run build
+      - name: Generate Capacitor Android project if missing
+        script: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+      - name: Sync Capacitor project
+        script: npx cap sync android
+      - name: Compile debug APK
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace assembleDebug
+    artifacts:
+      - android/app/build/outputs/apk/debug/app-debug.apk

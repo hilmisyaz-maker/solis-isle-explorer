@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Solis Isle Explorer",
+  "short_name": "Solis Isle",
+  "description": "Explore a procedural 3D island city in Solis Isle.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#08121d",
+  "theme_color": "#08121d",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

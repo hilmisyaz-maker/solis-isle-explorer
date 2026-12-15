@@ -1,0 +1,6 @@
+{
+  "name": "Solis Isle",
+  "description": "Procedural 3D open-world island city with connected road hierarchy, multi-level highway interchanges, AI traffic, drivable vehicles, and GPS navigation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
